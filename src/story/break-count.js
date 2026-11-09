@@ -180,13 +180,15 @@ if (storyList) {
       control = document.createElement('label');
       control.className = 'story-con-after-break-control';
       control.dataset.tooltipTitle = '콘 뒤 줄바꿈';
-      control.dataset.tooltipDescription = '콘과 콘, 콘과 다른 블록 사이의 줄바꿈을 넣을때 사용합니다. 기본값은 0이며 다른 숫자를 넣으면 그 값만큼 콘의 아래에 줄바꿈을 합니다.';
+      control.dataset.tooltipDescription = '콘과 콘, 콘과 다른 블록 사이의 줄바꿈을 넣을때 사용합니다. 기본값은 0이며 다른 숫자를 넣으면 그 값만큼 콘의 아래에 줄바꿈을 합니다. 마우스로 클릭한 뒤 마우스 스크롤로도 숫자를 조절할 수 있습니다.';
 
       const label = document.createElement('span');
       label.textContent = '콘뒤줄바꿈';
       input = document.createElement('input');
       input.type = 'number';
       input.className = 'story-con-after-break-input';
+      input.dataset.tooltipTitle = control.dataset.tooltipTitle;
+      input.dataset.tooltipDescription = control.dataset.tooltipDescription;
       input.min = '0';
       input.step = '1';
       input.inputMode = 'numeric';

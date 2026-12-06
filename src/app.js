@@ -1,3 +1,4 @@
+import { installStoryMouseDrag } from './story-mouse-drag.js?v=20261206-1';
 import { applyMany, getAll, getOne, putMany, putOne, replaceStores } from './db.js';
 import {
   addUniqueIds,
@@ -20,7 +21,7 @@ import {
 import { planOrderedSelection } from './core/selection.js?v=20260907-1';
 import { installBoxSelection } from './core/box-selection.js?v=20260913-2';
 import { insertStoryItemsBefore, planStoryItemReorder, planStorySelectionStep } from './story/story-order.js?v=20260911-1';
-import { renderStoryList } from './story/story-render.js?v=20261004-1';
+import { renderStoryList } from './story/story-render.js?v=20261206-1';
 import { showToast } from './ui/toast.js?v=20261003-1';
 import {
   CON_IDS_MIME,
@@ -272,6 +273,7 @@ function updateStoryStats() {
 }
 
 function renderStory() {
+  if (deferStoryRender(renderStory)) return;
   renderStoryList(el.storyList, {
     items: state.story.items,
     cons: state.cons,
@@ -567,6 +569,11 @@ function renderAll() {
   renderLibrary();
   renderStory();
 }
+
+const deferStoryRender = installStoryMouseDrag(el.storyList, {
+  setSelection, setStorySelection, addConBlocks, addIdsToCollection,
+  insertStoryTextBlock, moveStoryItemsBefore, showToast
+});
 
 installBoxSelection(el.storyList, {
   itemSelector: '.story-item[data-story-id]',

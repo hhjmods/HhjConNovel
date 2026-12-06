@@ -26,6 +26,12 @@
 .story-drop-guide { position: fixed; z-index: 9999; pointer-events: none; border-radius: 4px; background: #365b9b; box-shadow: 0 0 0 1px var(--accent), 0 0 10px rgba(93, 146, 255, .45); }
 .story-drop-guide.horizontal { min-height: 6px; }
 .story-drop-guide.vertical { min-width: 8px; }
+.story-mouse-source, .story-mouse-source * { -webkit-user-drag: none; }
+body.story-mouse-drag, body.story-mouse-drag * { cursor: grabbing !important; user-select: none !important; }
+body.story-mouse-blocked, body.story-mouse-blocked * { cursor: not-allowed !important; }
+.story-mouse-drag .story-mouse-source { opacity: .55; }
+.story-mouse-drag .feature-tooltip { display: none !important; }
+.story-mouse-badge { position: fixed; z-index: 10000; top: 0; left: 0; pointer-events: none; padding: 4px 8px; border: 1px solid var(--accent); border-radius: 6px; background: var(--panel); color: var(--text); font-size: 12px; }
 .story-drop-guide.hidden { display: none !important; }
 .con-grid:not(.collection-order-editing) > .reorder-tail { display: none !important; }
 img[src^="https://dcimg5.dcinside.com/dccon.php"] { visibility: hidden; }

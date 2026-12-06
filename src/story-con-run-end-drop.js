@@ -1,4 +1,4 @@
-import { applyStoryDropTransfer } from './app.js?v=20261004-1';
+import { applyStoryDropTransfer } from './app.js?v=20261206-1';
 import { storyAreaDropEffect } from './story-dnd-utils.js?v=20260906-2';
 
 const storyList = document.getElementById('storyList');
@@ -149,11 +149,13 @@ if (storyList) {
     });
   });
 
-  document.addEventListener('dragend', () => {
+  function finishDrag() {
     activeConDrag = false;
     movingStoryIds = new Set();
     pointerX = null;
     pointerY = null;
     hideZone();
-  }, true);
+  }
+  document.addEventListener('pointerdown', finishDrag, true);
+  document.addEventListener('dragend', finishDrag, true);
 }

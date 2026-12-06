@@ -1,10 +1,10 @@
 import { getAll, getOne, putOne } from '../db.js';
 import { COLLECTION_NAME_MAX_LENGTH } from '../model.js?v=20260912-1';
-import { copyCollectionsByIds, createNamedCollection, commitCollectionPlacements, deleteCollectionsByIds, renameCollectionById } from '../app.js?v=20261004-1';
-import { COLLECTION_WARNING, chooseNameConflict, confirmNamedItemDeletion, createDialog, showConfirm, showPrompt } from '../ui/action-dialogs.js?v=20261004-1';
+import { copyCollectionsByIds, createNamedCollection, commitCollectionPlacements, deleteCollectionsByIds, renameCollectionById } from '../app.js?v=20261206-1';
+import { COLLECTION_WARNING, chooseNameConflict, confirmNamedItemDeletion, createDialog, showConfirm, showPrompt } from '../ui/action-dialogs.js?v=20261206-1';
 import { showToast } from '../ui/toast.js?v=20261003-1';
 import { nextAvailableStoryName } from '../story/story-save-folders.js?v=20261003-2';
-import { exportCollectionSelection } from './collection-backup.js?v=20261004-1';
+import { exportCollectionSelection } from './collection-backup.js?v=20261206-1';
 import {
   COLLECTION_FOLDER_DOCUMENT_ID, COLLECTION_FOLDER_NAME_MAX_LENGTH, collectionFolderTree, collectionFoldersIn, makeCollectionFolderDocument,
   normalizeCollectionFolderId, normalizeCollectionFolders, planCollectionFolderSelectionPlacement,

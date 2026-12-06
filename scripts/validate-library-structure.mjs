@@ -58,7 +58,7 @@ const navigationRenderEvent = 'hhjcon:library-navigation-rendered';
 const gridRenderEvent = 'hhjcon:library-grid-rendered';
 const tabsRenderEvent = 'hhjcon:library-tabs-rendered';
 const collectionCreatedEvent = 'hhjcon:collection-created';
-const appImport = "../app.js?v=20261004-1";
+const appImport = "../app.js?v=20261206-1";
 const modelImport = "../model.js?v=20260912-1";
 const selectionImport = "../core/selection.js?v=20260907-1";
 const backupFormatImport = "../core/backup-format.js?v=20260910-1";
@@ -89,7 +89,7 @@ if (!collectionFolders.includes("COLLECTION_FOLDER_DOCUMENT_ID = 'collection-fol
   fail('collection folders must use the existing documents store and app collection state commands');
 }
 if (!index.includes('id="manageCollectionsBtn"')
-  || !index.includes('./src/collections/collection-manager.js?v=20261004-1')
+  || !index.includes('./src/collections/collection-manager.js?v=20261206-1')
   || !collectionManager.includes("row.draggable = true; row.dataset.kind = 'folder'")
   || !collectionManager.includes("controlPress = !!event.target.closest('[data-item-id]') && !!event.target.closest('input, .story-save-actions')")
   || !collectionManager.includes('if (!row || !event.dataTransfer || controlPress)')
@@ -122,7 +122,7 @@ if (![workspace, collectionManager, storySaveManager].every(source => source.inc
   fail('folder deletion dialogs must share choice labels, tooltips, and warning layout');
 }
 if (!index.includes('id="newCollectionFolderBtn"')
-  || !index.includes('./src/library/library-workspace.js?v=20261004-2')
+  || !index.includes('./src/library/library-workspace.js?v=20261206-1')
   || !index.includes('./src/library/library-con-drag-source.js?v=20261002-1')
   || !libraryDragSession.includes('export function libraryDragKind()')
   || !libraryConDragSource.includes("beginLibraryDrag('con')")
@@ -140,11 +140,11 @@ if (!libraryRender.includes(`root.dispatchEvent(new Event('${gridRenderEvent}'))
 }
 if (!collectionMissingUi.includes('export async function showMissingConNotice(meta)')
   || !collectionMissingUi.includes("from './dccon-purchase-url.js?v=20260914-1'")
-  || !collectionMissingUi.includes("import('../ui/action-dialogs.js?v=20261004-1')")
+  || !collectionMissingUi.includes("import('../ui/action-dialogs.js?v=20261206-1')")
   || !collectionMissingUi.includes("window.open(purchaseUrl, '_blank', 'noopener,noreferrer')")
   || !dcconPurchaseUrl.includes("const DCCON_SEARCH_URL = 'https://dccon.dcinside.com/new/1/title/'")
   || !dcconPurchaseUrl.includes("!/^\\d+$/.test(sourcePackageId)")
-  || !storyRender.includes("from '../collections/collection-missing-ui.js?v=20261004-1'")
+  || !storyRender.includes("from '../collections/collection-missing-ui.js?v=20261206-1'")
   || !storyRender.includes('showMissingConNotice(conRef)')
   || app.includes('해당 콘을 구매하지 않았습니다.')) {
   fail('library and story missing cons must share one notice function');
@@ -156,7 +156,7 @@ if (!libraryTabRender.includes(`root.dispatchEvent(new Event('${tabsRenderEvent}
   || !closeAll.includes(tabsRenderEvent)) {
   fail('library tab state must use the explicit tab render event');
 }
-if (!workspace.includes("from './library-tab-render.js?v=20260913-1'")
+if (!workspace.includes("from './library-tab-render.js?v=20261206-1'")
   || !workspace.includes('renderLibraryViewTabs(viewTabs')
   || workspace.includes("main.className = 'library-view-tab-main'")
   || !libraryTabRender.includes("tab.className = 'library-view-tab'")
@@ -281,7 +281,7 @@ if (!collectionBackup.includes("exportButton.addEventListener('click', handleExp
 if (collectionBackup.includes('stopImmediatePropagation()') || collectionBackup.includes('capture: true')) {
   fail('collection file handlers must not rely on suppressing legacy listeners');
 }
-if (!actionDialogs.includes("from '../app.js?v=20261004-1'")
+if (!actionDialogs.includes("from '../app.js?v=20261206-1'")
   || !actionDialogs.includes('createNamedCollection,')
   || !actionDialogs.includes('deleteCollectionById,')
   || !actionDialogs.includes('renameCollectionById')
@@ -337,7 +337,7 @@ if (!actionDialogs.includes('if (hasCurrentStoryItems()) {')
   || app.includes("el.clearStoryBtn.addEventListener('click'")) {
   fail('confirmed story clearing must reset the saved name after the app state command');
 }
-if (!storySaveManager.includes("from '../ui/action-dialogs.js?v=20261004-1'")
+if (!storySaveManager.includes("from '../ui/action-dialogs.js?v=20261206-1'")
   || !storySaveManager.includes('showConfirm, showPrompt')) {
   fail('story save manager must import the canonical async dialog API');
 }
@@ -386,13 +386,13 @@ if ([editorBackup, storySaveManager].some(source => source.includes('function de
   || !storySaveManager.includes("makeDatedDefaultName('콘문학')")) {
   fail('readable dated default names must have one tested owner');
 }
-if (!index.includes('./src/app.js?v=20261004-1')
-  || !index.includes('./src/collections/collection-missing-ui.js?v=20261004-1')
-  || !index.includes('./src/library/library-workspace.js?v=20261004-2')
+if (!index.includes('./src/app.js?v=20261206-1')
+  || !index.includes('./src/collections/collection-missing-ui.js?v=20261206-1')
+  || !index.includes('./src/library/library-workspace.js?v=20261206-1')
   || !index.includes('./src/library/library-tab-close-all.js?v=20260910-1')
-  || !index.includes('./src/ui/action-dialogs.js?v=20261004-1')
-  || !index.includes('./src/story/story-save-manager.js?v=20261004-1')
-  || !index.includes('./src/collections/collection-backup.js?v=20261004-1')
+  || !index.includes('./src/ui/action-dialogs.js?v=20261206-1')
+  || !index.includes('./src/story/story-save-manager.js?v=20261206-1')
+  || !index.includes('./src/collections/collection-backup.js?v=20261206-1')
   || !index.includes('./src/backup/editor-backup.js?v=20261003-1')) {
   fail('index.html dialog and story-save cache versions are not canonical');
 }
@@ -539,7 +539,7 @@ if (storyOutputTools.includes("document.createElement('style')")
   || !storyOutputStyles.includes('.text-format-toolbar.html-preview-active .hhj-control-row-track > :not(.story-html-toggle):not(.story-html-copy):not(.story-format-presets)')
   || storyOutputStyles.includes('.text-format-toolbar.html-preview-active > :not(.story-html-toggle)')
   || !index.includes('./assets/styles/story-output-tools.css?v=20260916-1')
-  || !index.includes('./src/story-output-tools.js?v=20261004-1')
+  || !index.includes('./src/story-output-tools.js?v=20261206-1')
   || !index.includes('./src/story/story-html-copy.js?v=20261003-1')
   || !storyOutputTools.includes(".story-header-edit-actions button:not(.story-html-copy):not(.story-html-toggle):not(.story-format-presets)")
   || !storyOutputTools.includes('button.disabled = previewMode')
@@ -587,7 +587,7 @@ if (!storyHtml.includes("from './rich-html.js?v=20260914-1'")
   || !formatPresets.includes("toolbar?.querySelector('[data-format=\"font\"]')?.before(trigger)")
   || !formatPresets.includes("trigger.addEventListener('pointerdown', event => event.preventDefault())")
   || !index.includes('./src/story/text-formatting.js?v=20260921-1')
-  || !index.includes('./src/story/format-presets.js?v=20261004-1')) {
+  || !index.includes('./src/story/format-presets.js?v=20261206-1')) {
   fail('rich text paste and story output must share the canonical sanitizer');
 }
 if (!storyHtml.includes("from './story-html-utils.js?v=20260912-3'")
@@ -618,7 +618,7 @@ if (storySaveManager.includes("document.createElement('style')")
   || !storySaveStyles.includes('.story-save-parent-drop[hidden]')
   || !index.includes('./assets/styles/story-save-manager.css?v=20261003-2')
   || !storySaveManager.includes('warning.textContent = STORY_WARNING')
-  || !index.includes('./src/story/story-save-manager.js?v=20261004-1')) {
+  || !index.includes('./src/story/story-save-manager.js?v=20261206-1')) {
   fail('story save manager presentation must stay in its dedicated stylesheet');
 }
 if (!storySaveManager.includes("const draftName = storyNameInput?.value.trim() || '';")
@@ -714,8 +714,8 @@ if (actionDialogs.includes("document.createElement('style')")
   || !actionDialogStyles.includes('.hhj-ui-dialog .danger-action {')
   || !actionDialogStyles.includes('.collection-backup-dialog {')
   || !index.includes('./assets/styles/action-dialogs.css?v=20260909-1')
-  || !index.includes('./src/ui/action-dialogs.js?v=20261004-1')
-  || !index.includes('./src/story/story-save-manager.js?v=20261004-1')) {
+  || !index.includes('./src/ui/action-dialogs.js?v=20261206-1')
+  || !index.includes('./src/story/story-save-manager.js?v=20261206-1')) {
   fail('shared action dialog presentation must stay in its dedicated stylesheet');
 }
 const toastClients = [app, collectionBackup, editorBackup, storySaveManager, storyHtmlCopy];

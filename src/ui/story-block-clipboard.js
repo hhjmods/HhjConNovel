@@ -1,4 +1,4 @@
-import { pasteStoryBlockClipboardPayload, selectedStoryItemsForClipboard } from '../app.js?v=20261004-1';
+import { pasteStoryBlockClipboardPayload, selectedStoryItemsForClipboard } from '../app.js?v=20261206-1';
 import {
   createStoryBlockClipboardPayload,
   parseStoryBlockClipboardPayload,

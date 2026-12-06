@@ -17,6 +17,7 @@ export function renderLibraryViewTabs(root, { views, activeViewKey, onActivate, 
     main.addEventListener('click', () => onActivate(view));
 
     if (view.type === 'collections') {
+      tab.dataset.collectionId = view.id;
       tab.addEventListener('dragover', event => {
         if (!transferHasType(event.dataTransfer, CON_IDS_MIME)) return;
         event.preventDefault();

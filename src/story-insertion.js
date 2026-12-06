@@ -1,4 +1,4 @@
-import { appendStoryTextBlock, applyStoryDropTransfer } from './app.js?v=20261004-1';
+import { appendStoryTextBlock, applyStoryDropTransfer } from './app.js?v=20261206-1';
 import { getOne, putOne } from './db.js';
 import {
   STORY_BLOCK_MIME,
@@ -25,6 +25,7 @@ if (storyList && editorActions) {
     if (!button) return;
     button.draggable = true;
     button.classList.add('story-create-drag-source');
+    button.dataset.createText = text;
     button.title = `클릭: 원고 끝에 ${label} 추가 · 드래그: 원하는 위치에 추가`;
     button.addEventListener('dragstart', event => {
       writeStoryCreateTransfer(event.dataTransfer, text);

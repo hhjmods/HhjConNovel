@@ -259,7 +259,7 @@ async function handleImport() {
       collection.updatedAt = collection.createdAt;
       if (index < rootCount && Number.isFinite(rootOrder)) collection.sortOrder = rootOrder - rootCount + 1 + index;
     });
-    const { addImportedCollections } = await import('../app.js?v=20261004-1');
+    const { addImportedCollections } = await import('../app.js?v=20261206-1');
     await addImportedCollections(namedImported);
     namedImported.forEach((collection, index) => {
       if (collection.name !== imported[index].name) {

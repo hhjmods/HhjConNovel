@@ -3,7 +3,7 @@ import {
   commitCollectionDraft,
   commitCollectionPlacements,
   deleteCollectionsByIds
-} from '../app.js?v=20261004-1';
+} from '../app.js?v=20261206-1';
 import { getAll, getOne, putOne } from '../db.js';
 import { CON_IDS_MIME, readTransferIds, transferHasType } from '../story-dnd-utils.js?v=20260906-2';
 import {
@@ -21,7 +21,7 @@ import {
   validateCollectionFolderName
 } from '../collections/collection-folders.js?v=20261004-1';
 import { nextAvailableStoryName } from '../story/story-save-folders.js?v=20261003-2';
-import { COLLECTION_WARNING, chooseNameConflict, createDialog, showConfirm, showPrompt } from '../ui/action-dialogs.js?v=20261004-1';
+import { COLLECTION_WARNING, chooseNameConflict, createDialog, showConfirm, showPrompt } from '../ui/action-dialogs.js?v=20261206-1';
 import { showToast } from '../ui/toast.js?v=20261003-1';
 import {
   createCollectionEditDraft,
@@ -31,7 +31,7 @@ import {
   selectCollectionEditDraft
 } from './library-edit-draft.js?v=20260914-1';
 import { createCollectionEditControls } from './library-edit-controls.js?v=20261002-2';
-import { renderLibraryViewTabs } from './library-tab-render.js?v=20260913-1';
+import { renderLibraryViewTabs } from './library-tab-render.js?v=20261206-1';
 import { closeLibraryView, libraryViewKey, openLibraryView, reconcileLibraryViews } from './library-tabs.js?v=20260911-2';
 import { beginLibraryDrag, endLibraryDrag, libraryDragKind } from './library-drag-session.js?v=20261002-1';
 

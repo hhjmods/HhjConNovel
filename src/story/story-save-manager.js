@@ -1,6 +1,6 @@
 import { applyMany, deleteOne, getAll, getOne, putMany, putOne } from '../db.js?v=20260915-1';
 import { downloadJson, makeDatedDefaultName, makeTimestampedBackupName, sanitizeDownloadName } from '../core/json-download.js?v=20260909-3';
-import { chooseNameConflict, confirmNamedItemDeletion, createDialog, showConfirm, showPrompt } from '../ui/action-dialogs.js?v=20261004-1';
+import { chooseNameConflict, confirmNamedItemDeletion, createDialog, showConfirm, showPrompt } from '../ui/action-dialogs.js?v=20261206-1';
 import { saveToastForReload, showToast } from '../ui/toast.js?v=20261003-1';
 import { FORMAT, VERSION, exportBundle, exportSave, filtered, normalizeConRef, parseImportData } from './story-save-format.js?v=20261003-1';
 import {

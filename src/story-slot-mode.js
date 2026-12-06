@@ -2,6 +2,8 @@ import { nearestRectIndex, pointerIsAfterRect } from './story/story-dnd-geometry
 
 const storyList = document.getElementById('storyList');
 
+export let storyGuide;
+
 if (storyList) {
   let activeDragKind = null;
   let sourceRow = null;
@@ -251,9 +253,10 @@ if (storyList) {
     showRowPointBoundary(row, event.clientX, event.clientY);
   }
 
-  document.addEventListener('dragstart', event => {
+  function startGuide(event) {
     const kind = dragKindFromTarget(event.target);
     if (!kind) return;
+    if (activeDragKind) finishDrag();
     activeDragKind = kind;
     sourceRow = event.target?.closest?.('.story-item') || null;
     captureMovingRows(sourceRow);
@@ -264,7 +267,10 @@ if (storyList) {
         if (activeDragKind === 'block') storyList.classList.add('story-block-dragging');
       });
     }
-  }, true);
+  }
+
+  storyGuide = { start: startGuide, show: showGuideForEvent, hide: hideGuide, finish: finishDrag };
+  document.addEventListener('dragstart', startGuide, true);
 
   document.addEventListener('dragover', event => {
     if (activeDragKind !== 'block' && activeDragKind !== 'con') return;
@@ -277,6 +283,7 @@ if (storyList) {
   }, true);
 
   storyList.addEventListener('scroll', () => {
+    if (document.body.classList.contains('story-mouse-drag')) return;
     if ((activeDragKind === 'block' || activeDragKind === 'con') && pointerX != null && pointerY != null) {
       showBlankPointBoundary({ clientX: pointerX, clientY: pointerY });
     }

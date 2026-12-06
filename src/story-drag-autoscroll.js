@@ -50,6 +50,7 @@ if (storyList) {
     pointerY = event.clientY;
   }, true);
 
+  document.addEventListener('pointerdown', finishDrag, true);
   document.addEventListener('dragend', finishDrag, true);
   document.addEventListener('drop', () => queueMicrotask(finishDrag), true);
 }

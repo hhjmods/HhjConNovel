@@ -1,4 +1,4 @@
-import { applyStoryDropTransfer } from './app.js?v=20261004-1';
+import { applyStoryDropTransfer } from './app.js?v=20261206-1';
 import { hasStoryAreaPayload, storyAreaDropEffect } from './story-dnd-utils.js?v=20260906-2';
 
 const storyList = document.getElementById('storyList');

@@ -1,4 +1,4 @@
-import { appendStoryTextBlock } from './app.js?v=20261004-1';
+import { appendStoryTextBlock } from './app.js?v=20261206-1';
 import { getOne, putOne } from './db.js';
 import { writeStoryTransfer } from './story-dnd-utils.js?v=20260906-2';
 import { writeStoryCreateTransfer } from './story/story-create-payload.js?v=20260914-1';
@@ -157,6 +157,7 @@ if (storyList && editorActions) {
   imageButton.title = '클릭: 원고 끝에 이미지 마커 추가 · 드래그: 원하는 위치에 추가';
   imageButton.draggable = true;
   imageButton.classList.add('story-create-drag-source');
+  imageButton.dataset.createText = IMAGE_SENTINEL;
   editorActions.insertBefore(imageButton, clearStoryButton || null);
 
   imageButton.addEventListener('click', async () => {
